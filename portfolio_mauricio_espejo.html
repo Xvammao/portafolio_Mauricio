@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mauricio Espejo Gómez — Fullstack Developer</title>
+<meta name="description" content="Desarrollador Fullstack con +4 años de experiencia en Python, Django, FastAPI y React.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#09090b;--bg2:#0f0f12;--bg3:#141418;
+  --card:#18181c;--card-h:#1e1e24;
+  --accent:#2ec4b6;--accent-soft:rgba(46,196,182,.12);--accent-glow:rgba(46,196,182,.06);
+  --white:#f0f0f2;--gray:#94949e;--muted:#56565f;
+  --border:rgba(255,255,255,.06);--border-a:rgba(46,196,182,.2);
+  --heading:'Outfit',sans-serif;--body:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* === ANIMATIONS === */
+.r{opacity:0;transform:translateY(45px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.r.v{opacity:1;transform:translateY(0)}
+.r.fl{transform:translateX(-50px)}.r.fl.v{transform:translateX(0)}
+.r.fr{transform:translateX(50px)}.r.fr.v{transform:translateX(0)}
+.r.si{transform:scale(.9)}.r.si.v{transform:scale(1)}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+.d4{transition-delay:.28s}.d5{transition-delay:.35s}.d6{transition-delay:.42s}
+.d7{transition-delay:.49s}.d8{transition-delay:.56s}
+
+@keyframes hi{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+@keyframes gridDrift{0%{transform:translate(0,0)}100%{transform:translate(50px,50px)}}
+@keyframes orbDrift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.04)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* === NAV === */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(9,9,11,.65);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--border);transition:padding .3s,background .3s}
+nav.scrolled{padding:.65rem 2.5rem;background:rgba(9,9,11,.92)}
+.logo{font-family:var(--heading);font-weight:800;font-size:1.05rem}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-size:.76rem;font-weight:500;color:var(--gray);letter-spacing:.04em;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:1.5px;background:var(--accent);transition:width .3s,left .3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{width:100%;left:0}
+.nav-cta{padding:.42rem 1.15rem!important;border:1px solid var(--border-a)!important;border-radius:99px!important;color:var(--accent)!important;transition:all .3s!important}
+.nav-cta:hover{background:var(--accent-soft)!important}
+.hbg{display:none;background:0;border:0;cursor:pointer;padding:.5rem;flex-direction:column;gap:5px}
+.hbg span{display:block;width:20px;height:1.5px;background:var(--white);border-radius:2px;transition:all .3s}
+
+@media(max-width:768px){
+  .nav-links{position:fixed;top:0;right:-100%;width:70%;max-width:280px;height:100vh;background:var(--bg2);flex-direction:column;justify-content:center;padding:2rem;gap:2rem;transition:right .4s cubic-bezier(.22,1,.36,1);border-left:1px solid var(--border)}
+  .nav-links.open{right:0}
+  .hbg{display:flex}
+  nav{padding:.8rem 1.25rem}
+}
+
+/* === HERO === */
+.hero{min-height:100vh;display:flex;align-items:center;padding:7rem 2.5rem 5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 65% 30%,rgba(46,196,182,.05),transparent),radial-gradient(ellipse 35% 35% at 25% 65%,rgba(46,196,182,.03),transparent)}
+.hero-grid{position:absolute;inset:0;overflow:hidden;mask-image:radial-gradient(ellipse 55% 50% at 50% 45%,black 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 55% 50% at 50% 45%,black 10%,transparent 70%)}
+.hero-grid::before{content:'';position:absolute;inset:-50%;background-image:linear-gradient(0deg,rgba(46,196,182,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(46,196,182,.035) 1px,transparent 1px);background-size:48px 48px;animation:gridDrift 25s linear infinite}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:orbDrift 9s ease-in-out infinite}
+.orb1{width:280px;height:280px;background:rgba(46,196,182,.06);top:12%;right:8%;animation-delay:0s}
+.orb2{width:180px;height:180px;background:rgba(46,196,182,.04);bottom:18%;left:12%;animation-delay:3.5s}
+
+.hero-inner{max-width:850px;margin:0 auto;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.6rem;padding:.35rem .9rem .35rem .55rem;background:var(--accent-soft);border:1px solid rgba(46,196,182,.15);border-radius:99px;opacity:0;animation:hi .8s cubic-bezier(.22,1,.36,1) .1s forwards}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2s ease-in-out infinite}
+
+.hero h1{font-family:var(--heading);font-weight:900;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.08;letter-spacing:-.025em;margin-bottom:1.4rem;opacity:0;animation:hi .8s cubic-bezier(.22,1,.36,1) .25s forwards}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative}
+.hero h1 em::after{content:'';position:absolute;bottom:.05em;left:0;right:0;height:.08em;background:var(--accent);opacity:.25;border-radius:2px}
+.hero h1 .ln{display:block}
+
+.hero-desc{font-size:1.02rem;color:var(--gray);max-width:500px;line-height:1.75;margin-bottom:2.2rem;opacity:0;animation:hi .8s cubic-bezier(.22,1,.36,1) .4s forwards}
+.hero-desc strong{color:var(--white);font-weight:600}
+
+.hero-btns{display:flex;gap:.7rem;flex-wrap:wrap;opacity:0;animation:hi .8s cubic-bezier(.22,1,.36,1) .55s forwards}
+.bp{display:inline-flex;align-items:center;gap:.45rem;padding:.75rem 1.7rem;background:var(--accent);color:var(--bg);font-family:var(--body);font-weight:600;font-size:.86rem;border:none;border-radius:99px;cursor:pointer;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.bp::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);background-size:200% 100%;animation:shimmer 3s ease-in-out infinite}
+.bp:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(46,196,182,.28)}
+.bg2-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.75rem 1.7rem;background:transparent;color:var(--white);font-family:var(--body);font-weight:500;font-size:.86rem;border:1px solid var(--border);border-radius:99px;cursor:pointer;transition:all .3s}
+.bg2-btn:hover{border-color:var(--muted);background:rgba(255,255,255,.03)}
+
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem;padding-top:2.2rem;border-top:1px solid var(--border);opacity:0;animation:hi .8s cubic-bezier(.22,1,.36,1) .7s forwards}
+.hs-v{font-family:var(--heading);font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:.2rem}
+.hs-l{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;line-height:1.35}
+
+/* === SECTIONS === */
+section{padding:6.5rem 2.5rem}
+.wrap{max-width:1040px;margin:0 auto}
+.s-label{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.66rem;font-weight:500;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+.s-label::before{content:'';width:18px;height:1.5px;background:var(--accent)}
+.s-title{font-family:var(--heading);font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:.6rem}
+.s-sub{font-size:.95rem;color:var(--gray);max-width:480px;line-height:1.7}
+
+/* === ABOUT === */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;margin-top:2.2rem;align-items:start}
+.about-text p{font-size:.92rem;color:var(--gray);line-height:1.8;margin-bottom:1rem}
+.about-text strong{color:var(--white);font-weight:600}
+.about-cards{display:grid;gap:.8rem}
+.ac{padding:1.2rem;background:var(--card);border:1px solid var(--border);border-radius:14px;transition:all .4s cubic-bezier(.22,1,.36,1);cursor:default}
+.ac:hover{border-color:var(--border-a);transform:translateY(-4px) translateX(4px);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.ac-i{width:34px;height:34px;border-radius:8px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-bottom:.5rem}
+.ac-t{font-family:var(--heading);font-weight:700;font-size:.85rem;margin-bottom:.15rem}
+.ac-d{font-size:.78rem;color:var(--gray);line-height:1.5}
+
+/* === EXPERIENCE === */
+.tl{margin-top:2.5rem;position:relative;padding-left:2.2rem}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent) 25%,var(--border) 75%,transparent);border-radius:2px}
+.tl-i{position:relative;padding-bottom:2.2rem}.tl-i:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-2.2rem;top:.3rem;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2.5px solid var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 10px rgba(46,196,182,.15);transition:all .4s}
+.tl-i:hover .tl-dot{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft),0 0 20px rgba(46,196,182,.35)}
+.tl-date{font-family:var(--mono);font-size:.68rem;color:var(--accent);letter-spacing:.03em;margin-bottom:.4rem;font-weight:500}
+.tl-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:all .4s cubic-bezier(.22,1,.36,1)}
+.tl-card:hover{border-color:var(--border-a);background:var(--card-h);transform:translateX(5px)}
+.tl-role{font-family:var(--heading);font-size:1.1rem;font-weight:700;line-height:1.3;margin-bottom:.1rem}
+.tl-co{font-size:.82rem;color:var(--gray);margin-bottom:.7rem}
+.tl-desc{font-size:.82rem;color:var(--gray);line-height:1.7;margin-bottom:1rem}
+
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.mc{padding:.7rem .9rem;background:var(--accent-glow);border:1px solid rgba(46,196,182,.1);border-radius:10px;display:flex;align-items:center;gap:.65rem;transition:all .3s}
+.mc:hover{background:var(--accent-soft);border-color:var(--border-a);transform:scale(1.02)}
+.mc-v{font-family:var(--heading);font-size:1.2rem;font-weight:800;color:var(--accent);line-height:1;white-space:nowrap}
+.mc-l{font-size:.7rem;color:var(--gray);line-height:1.3}
+
+/* === STACK === */
+#stack{background:var(--bg2)}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:.55rem;margin-top:1.8rem}
+.sti{padding:.8rem .65rem;background:var(--card);border:1px solid var(--border);border-radius:10px;text-align:center;transition:all .4s cubic-bezier(.22,1,.36,1);cursor:default;position:relative;overflow:hidden}
+.sti::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(46,196,182,.06),transparent);opacity:0;transition:opacity .4s}
+.sti:hover{border-color:var(--border-a);transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.sti:hover::before{opacity:1}
+.sti-n{font-family:var(--mono);font-size:.75rem;font-weight:500;position:relative}
+.sti-c{font-size:.58rem;color:var(--muted);margin-top:.12rem;text-transform:uppercase;letter-spacing:.06em;position:relative}
+
+/* === EDUCATION === */
+.edu-c{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;margin-bottom:.7rem;transition:all .3s}
+.edu-c:hover{border-color:var(--border-a)}
+.edu-t{font-family:var(--heading);font-weight:700;font-size:1rem;margin-bottom:.1rem}
+.edu-p{font-size:.8rem;color:var(--gray)}
+.edu-s{font-size:.8rem;color:var(--accent);margin-top:.35rem;font-weight:500}
+
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.7rem;margin-top:1.8rem}
+.cc{padding:1.1rem;background:var(--card);border:1px solid var(--border);border-radius:14px;display:flex;gap:.8rem;align-items:start;transition:all .4s cubic-bezier(.22,1,.36,1)}
+.cc:hover{border-color:var(--border-a);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.cc-i{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.cc-i.cu{background:rgba(99,102,241,.12)}.cc-i.ce{background:var(--accent-soft)}
+.cc-n{font-weight:600;font-size:.82rem;margin-bottom:.12rem;line-height:1.35}
+.cc-p{font-size:.7rem;color:var(--muted)}
+.cc-tg{display:inline-block;font-family:var(--mono);font-size:.55rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.12rem .4rem;border-radius:4px;margin-top:.3rem}
+.cc-tg.cu{background:rgba(99,102,241,.1);color:#818cf8}
+.cc-tg.ce{background:var(--accent-soft);color:var(--accent)}
+
+/* === CONTACT === */
+#contact{text-align:center;padding:7.5rem 2.5rem;position:relative;overflow:hidden}
+#contact .s-label{justify-content:center}
+#contact .s-sub{margin:0 auto 2.2rem}
+.c-glow{position:absolute;width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,rgba(46,196,182,.06),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cl{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;position:relative;z-index:2}
+.cl a{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.3rem;background:var(--card);border:1px solid var(--border);border-radius:99px;font-size:.82rem;font-weight:500;transition:all .4s cubic-bezier(.22,1,.36,1)}
+.cl a:hover{border-color:var(--border-a);background:var(--card-h);transform:translateY(-3px)}
+.cl a svg{width:15px;height:15px;flex-shrink:0}
+
+footer{padding:1.6rem;text-align:center;border-top:1px solid var(--border);font-size:.72rem;color:var(--muted)}
+footer span{color:var(--accent)}
+
+@media(max-width:768px){
+  section{padding:4rem 1.25rem}
+  .hero{padding:6rem 1.25rem 3rem}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:1rem}
+  .about-grid{grid-template-columns:1fr;gap:1.5rem}
+  .mg{grid-template-columns:1fr}
+  .cg{grid-template-columns:1fr}
+  .tl{padding-left:1.8rem}
+  .tl-dot{left:-1.8rem}
+  .cl{flex-direction:column;align-items:center}
+  .hs-v{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">mauricio<span>.</span>dev</a>
+  <div class="nav-links" id="nv">
+    <a href="#about">Sobre mí</a>
+    <a href="#exp">Experiencia</a>
+    <a href="#stack">Stack</a>
+    <a href="#edu">Formación</a>
+    <a href="#contact" class="nav-cta">Contacto</a>
+  </div>
+  <button class="hbg" id="mb" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Disponible para nuevos retos</div>
+    <h1>
+      <span class="ln">Construyo apps web</span>
+      <span class="ln"><em>escalables</em> y</span>
+      <span class="ln"><em>automatizadas</em></span>
+    </h1>
+    <p class="hero-desc">Ingeniero de Sistemas con +4 años de experiencia en desarrollo fullstack con <strong>Python, Django, FastAPI y React</strong>. Automatización con N8N y despliegue cloud.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="bp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Contactar
+      </a>
+      <a href="#exp" class="bg2-btn">Ver experiencia →</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-v" data-count="4" data-prefix="+">0</div><div class="hs-l">Años experiencia</div></div>
+      <div><div class="hs-v" data-count="40" data-suffix="%">0</div><div class="hs-l">Reducción carga web</div></div>
+      <div><div class="hs-v" data-count="200" data-prefix="+">0</div><div class="hs-l">Tareas automatizadas/mes</div></div>
+      <div><div class="hs-v" data-count="99.5" data-suffix="%">0</div><div class="hs-l">Uptime alcanzado</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="r"><div class="s-label">Sobre mí</div><h2 class="s-title">Desarrollo, automatizo<br>y escalo soluciones</h2></div>
+    <div class="about-grid">
+      <div class="about-text r d1">
+        <p>Ingeniero de Sistemas especializado en desarrollo web fullstack. He diseñado, construido y desplegado aplicaciones end-to-end que resuelven problemas reales de negocio usando <strong>Python, Django, FastAPI y React</strong>.</p>
+        <p>Mi enfoque va más allá del código: entiendo el problema de negocio para proponer soluciones con impacto medible. He automatizado procesos con <strong>N8N y scripts Python</strong>, migrado monolitos a <strong>microservicios</strong> y optimizado rendimiento en bases SQL.</p>
+        <p>Trabajo con <strong>Scrum</strong>, gestiono código con Git y despliego en <strong>AWS y Google Cloud</strong>. Complemento mi perfil con formación en Machine Learning e integración de agentes inteligentes.</p>
+      </div>
+      <div class="about-cards">
+        <div class="ac r d2"><div class="ac-i">⚡</div><div class="ac-t">Backend & APIs</div><div class="ac-d">APIs RESTful con Django y FastAPI. Microservicios, caché y optimización SQL.</div></div>
+        <div class="ac r d3"><div class="ac-i">🎨</div><div class="ac-t">Frontend & UX</div><div class="ac-d">Interfaces responsivas con React, JavaScript, HTML5 y CSS3.</div></div>
+        <div class="ac r d4"><div class="ac-i">🤖</div><div class="ac-t">Automatización</div><div class="ac-d">Flujos con N8N, scripts Python y agentes inteligentes con IA.</div></div>
+        <div class="ac r d5"><div class="ac-i">☁️</div><div class="ac-t">Cloud & DevOps</div><div class="ac-d">Despliegue en AWS y GCP. Linux, Git y pipelines CI/CD.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exp">
+  <div class="wrap">
+    <div class="r"><div class="s-label">Trayectoria</div><h2 class="s-title">Experiencia profesional</h2><p class="s-sub">+4 años construyendo software, automatizando procesos y resolviendo problemas técnicos.</p></div>
+    <div class="tl">
+      <div class="tl-i r d1"><div class="tl-dot"></div><div class="tl-date">MAY 2025 — FEB 2026</div>
+        <div class="tl-card"><div class="tl-role">Desarrollador Fullstack</div><div class="tl-co">Magic Bike One · España</div><div class="tl-desc">Desarrollo end-to-end con Python, Django, FastAPI, React y SQL. APIs RESTful, interfaces responsivas, automatización con N8N y optimización de bases de datos.</div>
+          <div class="mg">
+            <div class="mc"><div class="mc-v">40%</div><div class="mc-l">Reducción tiempos de carga</div></div>
+            <div class="mc"><div class="mc-v">25%</div><div class="mc-l">Incremento conversiones</div></div>
+            <div class="mc"><div class="mc-v">60%</div><div class="mc-l">Mejora escalabilidad</div></div>
+            <div class="mc"><div class="mc-v">+15h</div><div class="mc-l">Horas/semana ahorradas</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-i r d2"><div class="tl-dot"></div><div class="tl-date">SEP 2023 — MAY 2025</div>
+        <div class="tl-card"><div class="tl-role">Analista de Infraestructura y Desarrollo</div><div class="tl-co">American KPO · Sanitas, Compensar</div><div class="tl-desc">Soporte de infraestructura para sector salud. Automatizaciones en Python, dashboards Metabase + SQL, administración GLPI y soporte Linux/Windows.</div>
+          <div class="mg">
+            <div class="mc"><div class="mc-v">60%</div><div class="mc-l">Reducción tiempo reportes</div></div>
+            <div class="mc"><div class="mc-v">+200</div><div class="mc-l">Tareas eliminadas/mes</div></div>
+            <div class="mc"><div class="mc-v">99.5%</div><div class="mc-l">Uptime sistema crítico</div></div>
+            <div class="mc"><div class="mc-v">95%</div><div class="mc-l">Cumplimiento de SLA</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-i r d3"><div class="tl-dot"></div><div class="tl-date">SEP 2022 — FEB 2023</div>
+        <div class="tl-card"><div class="tl-role">Técnico de Mesa de Ayuda</div><div class="tl-co">Digital Wave</div><div class="tl-desc">Incidencias de primer y segundo nivel. Base de conocimiento interna y scripts Python de diagnóstico.</div>
+          <div class="mg">
+            <div class="mc"><div class="mc-v">35%</div><div class="mc-l">Reducción tickets recurrentes</div></div>
+            <div class="mc"><div class="mc-v">85%</div><div class="mc-l">Resolución primer contacto</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-i r d4"><div class="tl-dot"></div><div class="tl-date">SEP 2021 — AGO 2022</div>
+        <div class="tl-card"><div class="tl-role">Analista de Infraestructura</div><div class="tl-co">CYF Instalaciones Eléctricas</div><div class="tl-desc">Gestión de infraestructura tecnológica, soporte técnico y digitalización de procesos.</div>
+          <div class="mg">
+            <div class="mc"><div class="mc-v">50%</div><div class="mc-l">Menos errores administrativos</div></div>
+            <div class="mc"><div class="mc-v">40%</div><div class="mc-l">Menos incidencias hardware</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="r"><div class="s-label">Tecnologías</div><h2 class="s-title">Stack técnico</h2><p class="s-sub">Herramientas que uso para construir y desplegar soluciones.</p></div>
+    <div class="sg">
+      <div class="sti r d1"><div class="sti-n">Python</div><div class="sti-c">Backend</div></div>
+      <div class="sti r d2"><div class="sti-n">Django</div><div class="sti-c">Framework</div></div>
+      <div class="sti r d3"><div class="sti-n">FastAPI</div><div class="sti-c">Framework</div></div>
+      <div class="sti r d4"><div class="sti-n">React</div><div class="sti-c">Frontend</div></div>
+      <div class="sti r d5"><div class="sti-n">JavaScript</div><div class="sti-c">Frontend</div></div>
+      <div class="sti r d6"><div class="sti-n">HTML / CSS</div><div class="sti-c">Frontend</div></div>
+      <div class="sti r d7"><div class="sti-n">SQL</div><div class="sti-c">Datos</div></div>
+      <div class="sti r d8"><div class="sti-n">Git</div><div class="sti-c">Versiones</div></div>
+      <div class="sti r d1"><div class="sti-n">AWS</div><div class="sti-c">Cloud</div></div>
+      <div class="sti r d2"><div class="sti-n">GCP</div><div class="sti-c">Cloud</div></div>
+      <div class="sti r d3"><div class="sti-n">N8N</div><div class="sti-c">Automatización</div></div>
+      <div class="sti r d4"><div class="sti-n">Linux</div><div class="sti-c">Sistemas</div></div>
+      <div class="sti r d5"><div class="sti-n">Metabase</div><div class="sti-c">BI</div></div>
+      <div class="sti r d6"><div class="sti-n">Scrum</div><div class="sti-c">Metodología</div></div>
+      <div class="sti r d7"><div class="sti-n">GLPI</div><div class="sti-c">ITSM</div></div>
+      <div class="sti r d8"><div class="sti-n">ML / IA</div><div class="sti-c">Inteligencia</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="edu">
+  <div class="wrap">
+    <div class="r"><div class="s-label">Formación</div><h2 class="s-title">Educación y certificaciones</h2></div>
+    <div style="margin-top:1.8rem">
+      <div class="edu-c r d1"><div class="edu-t">Ingeniería de Sistemas</div><div class="edu-p">Corporación Unificada Nacional (CUN) · Feb 2021 — Dic 2025</div><div class="edu-s">✓ Terminada — En espera de graduación y entrega de diplomas</div></div>
+      <div class="edu-c r d2"><div class="edu-t">Técnico en Operaciones Comerciales y Financieras</div><div class="edu-p">SENA · Feb 2018 — Dic 2020</div></div>
+    </div>
+    <div class="cg">
+      <div class="cc r d3"><div class="cc-i cu">📚</div><div><div class="cc-n">Build Intelligent Agents Using DeepSeek & N8N</div><div class="cc-p">Coursera</div><div class="cc-tg cu">Curso</div></div></div>
+      <div class="cc r d4"><div class="cc-i cu">📚</div><div><div class="cc-n">Python for Data Science, AI & Development</div><div class="cc-p">Coursera</div><div class="cc-tg cu">Curso</div></div></div>
+      <div class="cc r d5"><div class="cc-i cu">📚</div><div><div class="cc-n">Machine Learning with Python</div><div class="cc-p">Coursera</div><div class="cc-tg cu">Curso</div></div></div>
+      <div class="cc r d6"><div class="cc-i ce">🏆</div><div><div class="cc-n">Scrum — Metodologías Ágiles</div><div class="cc-p">Diploma completado</div><div class="cc-tg ce">Certificación</div></div></div>
+      <div class="cc r d7"><div class="cc-i ce">🏆</div><div><div class="cc-n">Desarrollo Python Avanzado</div><div class="cc-p">Diploma completado</div><div class="cc-tg ce">Certificación</div></div></div>
+      <div class="cc r d8"><div class="cc-i ce">🏆</div><div><div class="cc-n">Excel Intermedio</div><div class="cc-p">SENA</div><div class="cc-tg ce">Certificación</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="c-glow"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="r"><div class="s-label">Hablemos</div><h2 class="s-title">¿Tienes un proyecto<br>en mente?</h2><p class="s-sub">Abierto a oportunidades en desarrollo fullstack, backend Python y automatización.</p></div>
+    <div class="cl r d1">
+      <a href="mailto:maog903@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>maog903@gmail.com</a>
+      <a href="tel:+34637932295"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+34 637 932 295</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2026 Mauricio Espejo Gómez · Hecho con <span>♥</span></p></footer>
+
+<script>
+// Scroll Reveal
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -25px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+
+// Nav scroll
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>50)});
+
+// Mobile menu
+document.getElementById('mb').addEventListener('click',()=>{document.getElementById('nv').classList.toggle('open')});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('nv').classList.remove('open')})});
+
+// Counter animation
+const cvs=document.querySelectorAll('.hs-v');let counted=false;
+function animC(){if(counted)return;counted=true;cvs.forEach(c=>{const tgt=parseFloat(c.dataset.count),pfx=c.dataset.prefix||'',sfx=c.dataset.suffix||'',isF=tgt%1!==0,dur=2000,st=performance.now();function up(now){const el=now-st,p=Math.min(el/dur,1),e=1-Math.pow(1-p,4),cur=e*tgt;c.textContent=pfx+(isF?cur.toFixed(1):Math.floor(cur))+sfx;if(p<1)requestAnimationFrame(up)}requestAnimationFrame(up)})}
+const hsEl=document.querySelector('.hero-stats');
+const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting){animC();cio.disconnect()}},{threshold:.4});
+cio.observe(hsEl);
+
+// Parallax orbs on mouse
+let ticking=false;
+window.addEventListener('mousemove',e=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{const x=(e.clientX/innerWidth-.5)*2,y=(e.clientY/innerHeight-.5)*2;document.querySelectorAll('.orb').forEach((o,i)=>{const s=(i+1)*15;o.style.transform=`translate(${x*s}px,${y*s}px)`});ticking=false})}});
+</script>
+</body>
+</html>
